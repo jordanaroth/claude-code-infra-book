@@ -1,6 +1,6 @@
 # Claude Code for Infrastructure — Companion Repo
 
-**Published book URL:** https://github.com/jordanroth/claude-code-infra-book
+**Repo:** https://github.com/jordanaroth/claude-code-infra-book
 
 Code examples, templates, and configs from
 *Claude Code for Infrastructure* by Jordan Roth.

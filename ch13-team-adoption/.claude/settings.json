@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allowedTools": [
+      "Read",
+      "Write",
+      "Bash(tofu plan*)",
+      "Bash(tofu fmt*)",
+      "Bash(tofu validate*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(aws sts get-caller-identity)",
+      "Bash(aws s3 ls*)"
+    ],
+    "deniedTools": [
+      "Bash(tofu apply*)",
+      "Bash(terraform apply*)",
+      "Bash(tofu destroy*)",
+      "Bash(terraform destroy*)",
+      "Bash(aws iam create*)",
+      "Bash(aws iam attach*)",
+      "Bash(aws iam put*)",
+      "Bash(kubectl delete*)",
+      "Bash(aws s3 rb*)"
+    ]
+  }
+}

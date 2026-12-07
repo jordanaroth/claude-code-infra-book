@@ -1,0 +1,31 @@
+<!-- Extracted from *Claude Code for Infrastructure* by Jordan Roth.
+     Adapt to your repo — do not copy blindly into production. -->
+
+<!-- Minimal CLAUDE.md for a Terraform project root -->
+
+# Project Context
+This repo manages AWS infrastructure for [project].
+Terraform version: 1.9.x
+AWS provider: ~> 5.0
+Primary region: us-east-1
+
+# Coding Standards
+- Use snake_case for all resource names
+- Tag every resource with: env, owner, project, managed_by = "terraform"
+- Prefer data sources over hardcoded IDs
+- All modules must expose an outputs.tf
+
+# Workflow Rules
+- Always run `terraform validate` before proposing a plan
+- Never suggest `terraform destroy` without an explicit user request
+- Flag any change that touches state-locking or backend config
+
+# Guardrails
+- Do not generate secrets or credentials inline
+- Do not modify .terraform.lock.hcl unless explicitly asked
+- Treat any *.tfvars file as sensitive — never echo full contents
+
+# Helpful Commands
+- `make plan ENV=dev`   → terraform plan with dev vars
+- `make apply ENV=dev`  → terraform apply with auto-approve in CI
+- `make docs`           → terraform-docs regenerate README tables

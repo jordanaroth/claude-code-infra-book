@@ -1,0 +1,26 @@
+# Extracted from *Claude Code for Infrastructure* by Jordan Roth.
+# Adapt to your repo — do not copy blindly into production.
+
+# Claude Code — local overrides stay local
+.claude/settings.local.json
+
+# Never commit scratch sessions or local cache
+.claude/.session*
+.claude/cache/
+
+# State files — never commit, never let Claude read
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# Environment variable files
+.env
+.env.*
+!.env.example
+
+# Secrets and sensitive variable files
+*.tfvars
+!example.tfvars
+secrets/
+*.pem
+*.key

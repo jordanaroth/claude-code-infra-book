@@ -1,0 +1,71 @@
+# Extracted from *Claude Code for Infrastructure* by Jordan Roth.
+# Adapt to your repo — do not copy blindly into production.
+
+# .gitlab-ci.yml
+
+variables:
+  TF_VERSION: "1.9.5"
+  AWS_REGION: "us-east-1"
+  TF_ROOT: "${CI_PROJECT_DIR}"
+
+default:
+  image: hashicorp/terraform:${TF_VERSION}
+  cache:
+    key: "${CI_COMMIT_REF_SLUG}"
+    paths:
+      - .terraform/
+
+stages:
+  - validate
+  - plan
+  - apply
+
+.aws_auth: &aws_auth
+  before_script:
+    - apk add --no-cache aws-cli
+    - >
+      export $(printf "AWS_ACCESS_KEY_ID=%s AWS_SECRET_ACCESS_KEY=%s AWS_SESSION_TOKEN=%s"
+      $(aws sts assume-role-with-web-identity
+        --role-arn ${AWS_ROLE_ARN}
+        --role-session-name "GitLabCI-${CI_JOB_ID}"
+        --web-identity-token ${CI_JOB_JWT_V2}
+        --query 'Credentials.[AccessKeyId,SecretAccessKey,SessionToken]'
+        --output text))
+
+fmt:
+  stage: validate
+  script:
+    - terraform fmt -check -recursive
+  allow_failure: false
+
+validate:
+  stage: validate
+  <<: *aws_auth
+  script:
+    - terraform init -backend=false
+    - terraform validate
+
+plan:
+  stage: plan
+  <<: *aws_auth
+  script:
+    - terraform init
+    - terraform plan -out=tfplan -no-color | tee plan.txt
+  artifacts:
+    name: tfplan
+    paths:
+      - tfplan
+      - plan.txt
+    expire_in: 1 week
+
+apply:
+  stage: apply
+  <<: *aws_auth
+  script:
+    - terraform init
+    - terraform apply -auto-approve tfplan
+  environment:
+    name: production
+  when: manual
+  only:
+    - main

@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tofu fmt*)",
+      "Bash(tofu validate*)",
+      "Bash(tofu plan*)",
+      "Bash(terraform fmt*)",
+      "Bash(terraform validate*)",
+      "Bash(terraform plan*)",
+      "Bash(tflint*)",
+      "Bash(checkov*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git status*)",
+      "Bash(aws ec2 describe*)",
+      "Bash(aws s3 ls*)",
+      "Bash(aws iam get*)",
+      "Bash(aws iam list*)",
+      "Read(**/*.tf)",
+      "Read(**/*.hcl)",
+      "Read(**/CLAUDE.md)",
+      "Read(**/README.md)"
+    ],
+    "deny": [
+      "Bash(tofu apply*)",
+      "Bash(tofu destroy*)",
+      "Bash(tofu state*)",
+      "Bash(terraform apply*)",
+      "Bash(terraform destroy*)",
+      "Bash(terraform state*)",
+      "Bash(aws * delete*)",
+      "Bash(aws * terminate*)",
+      "Bash(aws * remove*)",
+      "Bash(aws * put-bucket-policy*)",
+      "Bash(rm -rf*)",
+      "Bash(rm -f*)",
+      "Read(**/*.tfstate)",
+      "Read(**/*.tfstate.backup)",
+      "Read(**/*.tfvars)",
+      "Read(**/.env*)",
+      "Read(**/secrets/**)"
+    ]
+  }
+}

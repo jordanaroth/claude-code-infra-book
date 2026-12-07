@@ -1,0 +1,28 @@
+// ~/.claude/settings.json (user-level) or .claude/settings.json (repo-level)
+{
+  "permissions": {
+    "allow": [
+      "Bash(tofu plan*)",
+      "Bash(tofu validate*)",
+      "Bash(tofu fmt*)",
+      "Bash(kubectl get*)",
+      "Bash(kubectl describe*)",
+      "Bash(kubectl logs*)",
+      "Bash(aws * --dry-run*)",
+      "Bash(tflint*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git status*)"
+    ],
+    "deny": [
+      "Bash(tofu apply*)",
+      "Bash(tofu destroy*)",
+      "Bash(kubectl apply*)",
+      "Bash(kubectl delete*)",
+      "Bash(kubectl exec*)",
+      "Bash(aws iam*)",
+      "Bash(aws s3 rb*)",
+      "Bash(aws ec2 terminate*)"
+    ]
+  }
+}

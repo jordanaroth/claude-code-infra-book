@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "aws-infra-readonly": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-aws"],
+      "env": {
+        "AWS_PROFILE": "mcp-readonly-us-east-1",
+        "AWS_REGION": "us-east-1",
+        "AWS_SDK_LOAD_CONFIG": "1"
+      }
+    }
+  }
+}

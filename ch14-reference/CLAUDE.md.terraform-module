@@ -1,0 +1,29 @@
+<!-- Extracted from *Claude Code for Infrastructure* by Jordan Roth.
+     Adapt to your repo — do not copy blindly into production. -->
+
+# CLAUDE.md — Terraform Module Repo
+# Tooling: OpenTofu 1.7.x | AWS provider ~> 5.0 | tflint 0.50.x
+# Maintained by: platform-eng@example.com
+# Last reviewed: 2025-01
+
+## NEVER DO
+- Never suggest `tofu apply` or `terraform apply` without a preceding `tofu plan`.
+- Never edit `.terraform.lock.hcl` manually or suggest removing it.
+- Never modify `terraform.tfstate` or any `.tfstate.backup` file under any circumstances.
+- Never suggest `aws iam create-policy` or any IAM mutation without explicit human confirmation.
+- Never generate provider blocks without pinned `version` constraints.
+
+## PLAN/APPLY BOUNDARY
+All suggestions stop at `tofu plan`. Write the plan output to stdout.
+Flag any `replacement` (forces-replacement: true) resources explicitly.
+Label destructive changes in bold before summarizing.
+
+## PROVIDER ASSUMPTIONS
+- AWS provider: `~> 5.0`. Do not use deprecated resources removed in v5.
+- Random provider: `~> 3.6`.
+- State backend: S3 + DynamoDB. Never suggest local state.
+
+## CODE CONVENTIONS
+- Variable descriptions are mandatory. No empty `description` fields.
+- Outputs must include `description` and `sensitive` where appropriate.
+- Module sources are relative paths or registry references — never git refs without a tag.

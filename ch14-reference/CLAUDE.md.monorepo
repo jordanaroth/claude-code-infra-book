@@ -1,0 +1,22 @@
+<!-- Extracted from *Claude Code for Infrastructure* by Jordan Roth.
+     Adapt to your repo — do not copy blindly into production. -->
+
+# CLAUDE.md — Monorepo Root
+# This file governs repo-wide conventions.
+# Per-directory overrides in infra/CLAUDE.md and services/CLAUDE.md take precedence.
+
+## NEVER DO (GLOBAL)
+- Never suggest changes across the infra/ and services/ directories in the same commit.
+- Never generate code that reads infra state outputs and hardcodes them in app config.
+
+## DIRECTORY ROUTING
+- IaC questions: refer to infra/CLAUDE.md for full guardrails.
+- App service questions: refer to services/CLAUDE.md.
+- CI/CD pipeline questions: .github/CLAUDE.md.
+
+---
+# infra/CLAUDE.md — inherits root, adds infra-specific rules
+# Tooling: OpenTofu 1.7.x | AWS provider ~> 5.0
+## NEVER DO
+- Never bleed app environment variable conventions into Terraform variable names.
+- Never suggest `tofu apply` — this runs through CI only.

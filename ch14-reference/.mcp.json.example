@@ -1,0 +1,28 @@
+// .mcp.json — repo root
+{
+  "mcpServers": {
+    "aws-read": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-aws"],
+      "env": {
+        "AWS_PROFILE": "infra-read-only",
+        "AWS_REGION": "us-east-1"
+      }
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_READ_TOKEN}"
+      }
+    },
+    "tfc-read": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-terraform-cloud"],
+      "env": {
+        "TFC_TOKEN": "${TFC_READ_TOKEN}",
+        "TFC_ORGANIZATION": "example-org"
+      }
+    }
+  }
+}

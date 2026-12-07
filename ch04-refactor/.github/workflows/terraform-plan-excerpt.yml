@@ -1,0 +1,24 @@
+# Extracted from *Claude Code for Infrastructure* by Jordan Roth.
+# Adapt to your repo — do not copy blindly into production.
+
+# .github/workflows/terraform-plan.yml (relevant excerpt)
+- name: Check plan for unexpected changes
+  run: |
+    terraform plan -out=pr.tfplan
+    terraform show -json pr.tfplan > pr.json
+    
+    # Count non-move destructive actions
+    DESTROYS=$(jq '[.resource_changes[] | 
+      select(.change.actions | contains(["delete"]) and 
+             (. | contains(["create"]) | not))] | length' pr.json)
+    
+    CREATES=$(jq '[.resource_changes[] | 
+      select(.change.actions == ["create"])] | length' pr.json)
+    
+    if [ "$DESTROYS" -gt 0 ] || [ "$CREATES" -gt 0 ]; then
+      echo "FAIL: Plan contains $CREATES unexpected creates and $DESTROYS unexpected destroys"
+      echo "This PR is a refactor. Zero adds/destroys required."
+      exit 1
+    fi
+    
+    echo "PASS: Plan is clean ($DESTROYS destroys, $CREATES creates)"

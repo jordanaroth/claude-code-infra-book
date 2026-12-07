@@ -1,0 +1,36 @@
+# Extracted from *Claude Code for Infrastructure* by Jordan Roth.
+# Adapt to your repo — do not copy blindly into production.
+
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files (never commit)
+*.tfstate
+*.tfstate.backup
+*.tfstate.*.backup
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Sensitive var files
+*.tfvars
+*.tfvars.json
+!example.tfvars      # Keep example files
+!*.auto.tfvars       # Or explicitly allow non-sensitive autos
+
+# Override files (local developer use)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Saved plan files
+tfplan
+*.tfplan
+
+# Packer cache
+packer_cache/
+
+# Claude Code sessions (optional — keep if useful for team)
+.claude/sessions/

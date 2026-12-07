@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__aws-readonly__ec2_describe_instances",
+      "mcp__aws-readonly__ec2_describe_security_groups",
+      "mcp__aws-readonly__rds_describe_db_instances",
+      "mcp__aws-readonly__cloudwatch_get_metric_data",
+      "mcp__aws-readonly__logs_filter_log_events",
+      "mcp__datadog-readonly__get_metrics",
+      "mcp__datadog-readonly__search_logs"
+    ],
+    "deny": [
+      "mcp__aws-readonly__ec2_terminate_instances",
+      "mcp__aws-readonly__ec2_delete_security_group",
+      "mcp__aws-readonly__s3_delete_object"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+# Extracted from *Claude Code for Infrastructure* by Jordan Roth.
+# Adapt to your repo — do not copy blindly into production.
+
+# .gitlab-ci.yml
+
+variables:
+  CLAUDE_API_KEY: $CLAUDE_API_KEY  # masked CI variable
+  CLAUDE_MODEL: "claude-sonnet-4-5"
+  MAX_TOKENS: "4096"
+  # Token guard: abort if diff is larger than ~50KB to avoid runaway costs
+  MAX_DIFF_BYTES: "51200"
+
+stages:
+  - scan
+  - review
+
+terraform-security-scan:
+  stage: scan
+  image: aquasec/trivy:latest
+  script:
+    - apk add --no-cache tfsec checkov jq bash
+    - |
+      DIFF_SIZE=$(git diff origin/main...HEAD -- '*.tf' | wc -c)
+      if [ "$DIFF_SIZE" -gt "$MAX_DIFF_BYTES" ]; then
+        echo "Diff too large for automated review (${DIFF_SIZE} bytes). Post manual review note."
+        echo '{"findings":[],"skipped":true,"reason":"diff_too_large"}' > artifacts/findings.json
+        exit 0
+      fi
+    - mkdir -p artifacts
+    - git diff origin/main...HEAD -- '*.tf' > artifacts/review.diff
+    - tfsec . --format json --out artifacts/tfsec.json || true
+    - checkov -d . -o json --output-file artifacts/checkov.json || true
+    - trivy config . --format json --output artifacts/trivy.json || true
+    - bash scripts/normalize-findings.sh . artifacts/normalized.json
+  artifacts:
+    paths:
+      - artifacts/
+    expire_in: 1 hour
+  only:
+    - merge_requests
+
+claude-pr-review:
+  stage: review
+  image: node:20-alpine
+  dependencies:
+    - terraform-security-scan
+  script:
+    - apk add --no-cache bash curl jq
+    - npm install -g @anthropic-ai/claude-code
+    - |
+      # Build prompt from parts
+      DIFF=$(cat artifacts/review.diff)
+      FINDINGS=$(cat artifacts/normalized.json)
+      ACCOUNT_CTX=$(cat .claude/account-context.md 2>/dev/null || echo "No account context file found.")
+      CHECKLIST=$(cat .claude/security-checklist.md 2>/dev/null || echo "Check IAM, public exposure, secrets.")
+      FP_LIST=$(cat .claude/known-false-positives.md 2>/dev/null || echo "No known false positives.")
+
+      PROMPT=$(cat .claude/review-prompt.md \
+        | sed "s|{diff}|${DIFF}|g" \
+        | sed "s|{account_context}|${ACCOUNT_CTX}|g" \
+        | sed "s|{checklist}|${CHECKLIST}|g" \
+        | sed "s|{scanner_findings}|${FINDINGS}|g" \
+        | sed "s|{known_false_positives}|${FP_LIST}|g")
+
+      REVIEW=$(echo "$PROMPT" | ANTHROPIC_API_KEY="$CLAUDE_API_KEY" \
+        claude -p --model "$CLAUDE_MODEL" --max-tokens "$MAX_TOKENS")
+
+      echo "$REVIEW" > artifacts/claude-review.md
+    - bash scripts/post-gitlab-comment.sh artifacts/claude-review.md
+  only:
+    - merge_requests

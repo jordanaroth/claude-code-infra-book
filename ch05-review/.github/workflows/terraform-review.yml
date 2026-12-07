@@ -1,0 +1,44 @@
+# Extracted from *Claude Code for Infrastructure* by Jordan Roth.
+# Adapt to your repo — do not copy blindly into production.
+
+# .github/workflows/terraform-review.yml
+name: Terraform Security Review
+
+on:
+  pull_request:
+    paths: ['**.tf']
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install tools
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          pip install checkov
+          curl -Lo tfsec https://github.com/aquasecurity/tfsec/releases/latest/download/tfsec-linux-amd64
+          chmod +x tfsec && sudo mv tfsec /usr/local/bin/
+
+      - name: Run scanners and review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash scripts/normalize-findings.sh . /tmp/normalized.json
+          git diff origin/${{ github.base_ref }}...HEAD -- '*.tf' > /tmp/review.diff
+
+          PROMPT=$(cat .claude/review-prompt.md | \
+            # ... same sed substitution pattern as GitLab job
+          )
+          echo "$PROMPT" | claude -p --model claude-sonnet-4-5 \
+            --max-tokens 4096 > /tmp/claude-review.md
+
+          bash scripts/post-github-comment.sh /tmp/claude-review.md \
+            ${{ github.event.pull_request.number }}

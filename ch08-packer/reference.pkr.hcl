@@ -1,5 +1,5 @@
-# Extracted from *Claude Code for Infrastructure* by Jordan Roth.
-# Adapt to your repo — do not copy blindly into production.
+# From *Claude Code for Infrastructure* by Jordan Roth.
+# Adapt before using in production.
 
 # variables.pkr.hcl
 variable "aws_region"    { default = "us-east-1" }

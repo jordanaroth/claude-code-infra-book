@@ -2,7 +2,10 @@
   "mcpServers": {
     "gcp-infra-readonly": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-gcp"],
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-gcp"
+      ],
       "env": {
         "GOOGLE_CLOUD_PROJECT": "my-infra-project",
         "GOOGLE_IMPERSONATE_SERVICE_ACCOUNT": "mcp-readonly@my-infra-project.iam.gserviceaccount.com"

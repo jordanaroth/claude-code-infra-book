@@ -1,5 +1,5 @@
-# Extracted from *Claude Code for Infrastructure* by Jordan Roth.
-# Adapt to your repo — do not copy blindly into production.
+# From *Claude Code for Infrastructure* by Jordan Roth.
+# Adapt before using in production.
 
 terraform {
   required_version = ">= 1.7.0"

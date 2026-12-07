@@ -2,7 +2,10 @@
   "mcpServers": {
     "azure-infra-readonly": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-azure"],
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-azure"
+      ],
       "env": {
         "AZURE_CLIENT_ID": "${AZURE_MCP_CLIENT_ID}",
         "AZURE_CLIENT_SECRET": "${AZURE_MCP_CLIENT_SECRET}",

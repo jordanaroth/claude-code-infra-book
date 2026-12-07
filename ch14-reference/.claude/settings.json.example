@@ -1,4 +1,3 @@
-// ~/.claude/settings.json (user-level) or .claude/settings.json (repo-level)
 {
   "permissions": {
     "allow": [

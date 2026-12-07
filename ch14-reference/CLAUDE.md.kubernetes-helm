@@ -1,5 +1,4 @@
-<!-- Extracted from *Claude Code for Infrastructure* by Jordan Roth.
-     Adapt to your repo — do not copy blindly into production. -->
+<!-- From *Claude Code for Infrastructure* by Jordan Roth. Adapt before using in production. -->
 
 # CLAUDE.md — Kubernetes/Helm Platform Repo
 # Tooling: kubectl 1.30.x | helm 3.15.x | kustomize 5.x

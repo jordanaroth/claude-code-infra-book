@@ -1,5 +1,4 @@
-<!-- Extracted from *Claude Code for Infrastructure* by Jordan Roth.
-     Adapt to your repo — do not copy blindly into production. -->
+<!-- From *Claude Code for Infrastructure* by Jordan Roth. Adapt before using in production. -->
 
 # CLAUDE.md — Terraform Module Repo
 # Tooling: OpenTofu 1.7.x | AWS provider ~> 5.0 | tflint 0.50.x

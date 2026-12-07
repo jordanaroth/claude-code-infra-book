@@ -1,5 +1,4 @@
-<!-- Extracted from *Claude Code for Infrastructure* by Jordan Roth.
-     Adapt to your repo — do not copy blindly into production. -->
+<!-- From *Claude Code for Infrastructure* by Jordan Roth. Adapt before using in production. -->
 
 I need to write a blameless postmortem. I will give you a raw timeline 
 of events. Produce a structured postmortem with these sections:

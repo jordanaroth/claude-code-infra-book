@@ -2,39 +2,38 @@
 
 **Repo:** https://github.com/jordanaroth/claude-code-infra-book
 
-Code examples, templates, and configs from
+Templates, slash commands, CI workflows, MCP configs, and prompts from
 *Claude Code for Infrastructure* by Jordan Roth.
 
-> **These are starting points, not drop-in production configs.**
-> Adjust module layout, state backends, provider versions, IAM scopes,
-> and security constraints to match your environment.
+> Adapt these before production use. See [COMPATIBILITY.md](./COMPATIBILITY.md)
+> for what still matches current Claude Code and what to re-check.
 
 ## Layout
 
-```
-ch02-setup/          CLAUDE.md, settings.json, .gitignore
-ch03-terraform/      Module scaffold prompts + HCL patterns
-ch04-refactor/       moved-block prompts + plan CI excerpt
-ch05-review/         Review prompts, normalize script, GH/GL CI
-ch06-commands/       Slash commands (.claude/commands/)
-ch07-cicd/           GitHub Actions / GitLab CI skeletons
-ch08-packer/         Packer HCL2 quick reference
-ch09-architecture/   Well-Architected review prompts
-ch10-incidents/      Incident context + rollback + postmortem prompts
-ch11-mcp/            .mcp.json examples + readonly IAM
-ch12-prompt-library/ Personal prompt-library structure
-ch13-team-adoption/  Pilot charter, shared CLAUDE.md, PR checklist
-ch14-reference/      Appendix templates (CLAUDE.md variants, MCP, permissions)
-appendix/            Extra HCL / gitignore / tag schema from back matter
-```
+| Folder | Contents |
+|--------|----------|
+| `ch02-setup/` | Full `CLAUDE.md`, `.claude/settings.json`, `.gitignore` |
+| `ch03-terraform/` | Module scaffold prompt, HCL samples, `.tflint.hcl` |
+| `ch04-refactor/` | Refactor / `moved` prompts, plan CI excerpt |
+| `ch05-review/` | Review prompt, IAM checklist, normalize script, GH/GL CI |
+| `ch06-commands/` | Slash commands under `.claude/commands/` |
+| `ch07-cicd/` | Terraform GitHub Actions + GitLab CI |
+| `ch08-packer/` | Packer HCL2 reference |
+| `ch09-architecture/` | Well-Architected / blast-radius / ticket prompts |
+| `ch10-incidents/` | Incident context, rollback, postmortem prompts |
+| `ch11-mcp/` | `.mcp.json` examples + readonly IAM |
+| `ch12-prompt-library/` | Personal prompt-library patterns |
+| `ch13-team-adoption/` | Pilot charter, shared CLAUDE.md, PR checklist |
+| `ch14-reference/` | Appendix CLAUDE.md variants, commands, settings, MCP |
+| `appendix/` | Extra workflows, gitignore, tags, prompting patterns |
 
-## Book
+## Quick start
 
-Amazon KDP: *Claude Code for Infrastructure: Production Playbooks for Shipping Terraform, CI/CD, and IaC with an AI Pair Programmer*
-
-Author site: [compuru.com](https://compuru.com) · LinkedIn: [jordanaroth](https://www.linkedin.com/in/jordanaroth)
+1. Copy `ch02-setup/CLAUDE.md` and `ch02-setup/.claude/settings.json` into an infra repo.
+2. Add slash commands from `ch06-commands/.claude/commands/`.
+3. Start MCP read-only using a `ch11-mcp/.mcp.json.*.example` file renamed to `.mcp.json`.
+4. Read `COMPATIBILITY.md` before pinning models or MCP packages.
 
 ## License
 
-Examples are provided as-is for readers of the book. Use and adapt freely in your own repos.
-Attribution appreciated but not required.
+Examples are for readers of the book. Use and adapt in your own repos.

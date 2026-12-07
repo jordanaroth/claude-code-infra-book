@@ -2,7 +2,10 @@
   "mcpServers": {
     "datadog-readonly": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-datadog"],
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-datadog"
+      ],
       "env": {
         "DD_API_KEY": "${DD_MCP_API_KEY}",
         "DD_APP_KEY": "${DD_MCP_APP_KEY}",
@@ -11,7 +14,10 @@
     },
     "grafana-readonly": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-grafana"],
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-grafana"
+      ],
       "env": {
         "GRAFANA_URL": "https://grafana.internal.example.com",
         "GRAFANA_TOKEN": "${GRAFANA_MCP_SA_TOKEN}"

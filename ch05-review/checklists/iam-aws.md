@@ -1,5 +1,4 @@
-<!-- Extracted from *Claude Code for Infrastructure* by Jordan Roth.
-     Adapt to your repo — do not copy blindly into production. -->
+<!-- From *Claude Code for Infrastructure* by Jordan Roth. -->
 
 - IAM: wildcards on Action or Resource, iam:PassRole without conditions,
   sts:AssumeRole from broad principals, NotAction/NotResource inversions
